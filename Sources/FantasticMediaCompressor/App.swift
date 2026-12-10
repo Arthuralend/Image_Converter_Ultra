@@ -12,13 +12,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct ImageConverterUltraApp: App {
+struct FantasticMediaCompressorApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
     var body: some Scene {
-        WindowGroup("Image Compressor Ultra") {
+        WindowGroup("Fantastic Media Compressor") {
             ContentView()
-                .frame(minWidth: 460, minHeight: 520)
+                .frame(minWidth: 520, minHeight: 560)
         }
         .windowResizability(.contentMinSize)
     }

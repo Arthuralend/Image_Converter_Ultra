@@ -1,4 +1,4 @@
-name: Build Image Compressor Ultra
+name: Build Fantastic Media Compressor
 on:
   push:
   workflow_dispatch:
@@ -26,17 +26,17 @@ jobs:
         run: ./scripts/build_app.sh
       - name: Package (zip + dmg)
         run: |
-          ditto -c -k --keepParent "build/Image Compressor Ultra.app" ImageCompressorUltra.zip
-          mkdir dmg && cp -R "build/Image Compressor Ultra.app" dmg/ && ln -s /Applications dmg/Applications
-          hdiutil create -volname "Image Compressor Ultra" -srcfolder dmg -ov -format UDZO ImageCompressorUltra.dmg
+          ditto -c -k --keepParent "build/Fantastic Media Compressor.app" FantasticMediaCompressor.zip
+          mkdir dmg && cp -R "build/Fantastic Media Compressor.app" dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname "Fantastic Media Compressor" -srcfolder dmg -ov -format UDZO FantasticMediaCompressor.dmg
       - uses: actions/upload-artifact@v4
         with:
-          name: ImageCompressorUltra
+          name: FantasticMediaCompressor
           path: |
-            ImageCompressorUltra.dmg
-            ImageCompressorUltra.zip
+            FantasticMediaCompressor.dmg
+            FantasticMediaCompressor.zip
       - name: Attach to release
         if: github.event_name == 'release'
-        run: gh release upload "${{ github.event.release.tag_name }}" ImageCompressorUltra.dmg ImageCompressorUltra.zip --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" FantasticMediaCompressor.dmg FantasticMediaCompressor.zip --clobber
         env:
           GH_TOKEN: ${{ github.token }}
