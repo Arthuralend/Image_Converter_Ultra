@@ -237,7 +237,7 @@ enum VideoCompressor {
             guard let id = item.identifier?.rawValue,
                   allowed.contains(where: { id.hasPrefix($0) }),
                   let value = try? await item.load(.value) else { continue }
-            let dataType = try? await item.load(.dataType)
+            let dataType: String? = item.dataType
             if id.hasPrefix("mdta/") && dataType == nil { continue }
             let key = id + "|" + "\(value)"
             guard seen.insert(key).inserted else { continue }
